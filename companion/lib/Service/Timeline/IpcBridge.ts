@@ -7,11 +7,12 @@ interface PxlCallMessage {
 	actions?: TimelineAction[]
 }
 
-export function handlePxlIpcMessage(rawMsg: unknown, reply: (msg: unknown) => void, logger: Logger): boolean {
+export function handlePxlIpcMessage(rawMsg: unknown, send: (msg: unknown) => void, logger: Logger): boolean {
 	const msg = rawMsg as PxlCallMessage | undefined
 	if (!msg || msg._type !== 'pxl-call') return false
 
 	const replyId = msg._id
+	const reply = (body: Record<string, unknown>) => send({ direction: 'response', callbackId: 'pxl', ...body })
 
 	if (!Array.isArray(msg.actions)) {
 		logger.debug(`Rejecting method-based call`)

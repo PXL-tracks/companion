@@ -85,6 +85,8 @@ describe('handlePxlIpcMessage', () => {
 		expect(handled).toBe(true)
 		await vi.waitFor(() => expect(reply).toHaveBeenCalled())
 		expect(reply).toHaveBeenCalledWith({
+			direction: 'response',
+			callbackId: 'pxl',
 			_replyTo: 'tl_1',
 			success: true,
 			result: expect.objectContaining({ success: true, count: 1, succeeded: 1 }),
@@ -98,6 +100,8 @@ describe('handlePxlIpcMessage', () => {
 		handlePxlIpcMessage({ _type: 'pxl-call', _id: 'tl_2', actions: [] }, reply, createLogger())
 
 		expect(reply).toHaveBeenCalledWith({
+			direction: 'response',
+			callbackId: 'pxl',
 			_replyTo: 'tl_2',
 			success: false,
 			error: 'Executor not registered',
@@ -111,7 +115,13 @@ describe('handlePxlIpcMessage', () => {
 		handlePxlIpcMessage({ _type: 'pxl-call', _id: 'tl_3', actions: [] }, reply, createLogger())
 
 		await vi.waitFor(() => expect(reply).toHaveBeenCalled())
-		expect(reply).toHaveBeenCalledWith({ _replyTo: 'tl_3', success: false, error: 'boom' })
+		expect(reply).toHaveBeenCalledWith({
+			direction: 'response',
+			callbackId: 'pxl',
+			_replyTo: 'tl_3',
+			success: false,
+			error: 'boom',
+		})
 	})
 
 	test('rejects legacy method-based calls', () => {
