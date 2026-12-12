@@ -78,6 +78,7 @@
 @use 'scss/expression';
 @use 'scss/image-library';
 @use 'scss/wizard';
+@use 'scss/pxl-tron';
 
 // ensure a dnd overlay that is not being dragged is not displayed, as this can cause unexpected layout shifts for a frame or two
 [data-dnd-overlay]:not([data-dnd-dragging]) {

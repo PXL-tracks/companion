@@ -6,6 +6,7 @@ import legacyPlugin from '@vitejs/plugin-legacy'
 import reactPlugin from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { normalizeBasePath } from '../tools/webui-dev-utils'
+import { pxlTron } from './pxl/postcss-tron'
 
 const buildFile = fs
 	.readFileSync(path.join(import.meta.dirname, '../BUILD'))
@@ -129,6 +130,7 @@ export default defineConfig(({ mode }) => {
 				: undefined,
 		],
 		css: {
+			postcss: { plugins: [pxlTron(process.env.PXL_THEME !== 'default')] },
 			preprocessorOptions: {
 				scss: {
 					quietDeps: true,

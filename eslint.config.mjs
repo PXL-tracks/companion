@@ -173,6 +173,7 @@ export default [
 			'launcher/dev.cjs',
 			'webui/public/_deps/**/*',
 			'webui/post-install.ts',
+			'webui/pxl/**/*',
 			'.yarnrc.yml',
 			'companion/generated/**/*',
 			'companion/lib/Service/Satellite/SatelliteSurfaceManifestSchema.ts',

@@ -1,0 +1,184 @@
+$tron-void: #02060a;
+$tron-panel: #071119;
+$tron-line: #0e3a4a;
+$tron-cyan: #00e1ff;
+$tron-cyan-soft: #6fdcf0;
+$tron-ice: #d6f7ff;
+$tron-orange: #ff9a1f;
+$tron-glow:
+	0 0 6px rgba(0, 225, 255, 0.55),
+	0 0 18px rgba(0, 225, 255, 0.25);
+
+:root:not(.pxl-no-tron) {
+	color-scheme: dark;
+	--cui-primary: #{$tron-cyan};
+	--cui-primary-rgb: 0, 225, 255;
+	--cui-link-color: #{$tron-cyan-soft};
+	--cui-link-color-rgb: 111, 220, 240;
+	--cui-link-hover-color: #{$tron-cyan};
+	--cui-body-bg: #{$tron-void};
+	--cui-body-bg-rgb: 2, 6, 10;
+	--cui-body-color: #{$tron-ice};
+	--cui-body-color-rgb: 214, 247, 255;
+	--cui-emphasis-color: #ffffff;
+	--cui-secondary-color: rgba(214, 247, 255, 0.65);
+	--cui-tertiary-color: rgba(214, 247, 255, 0.45);
+	--cui-secondary-bg: #{$tron-panel};
+	--cui-tertiary-bg: #0a1822;
+	--cui-border-color: #{$tron-line};
+	--cui-light: #0c1c26;
+	--cui-light-rgb: 12, 28, 38;
+	--cui-focus-ring-color: rgba(0, 225, 255, 0.35);
+	--cui-highlight-bg: rgba(255, 154, 31, 0.3);
+
+	body {
+		background-color: $tron-void;
+		background-image:
+			linear-gradient(rgba(0, 225, 255, 0.035) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(0, 225, 255, 0.035) 1px, transparent 1px);
+		background-size: 48px 48px;
+		color: $tron-ice;
+	}
+
+	.header {
+		background: $tron-void !important;
+		border-bottom: 1px solid $tron-cyan !important;
+		box-shadow: $tron-glow;
+		color: $tron-ice;
+
+		.nav-link,
+		.header-toggler {
+			color: $tron-cyan-soft;
+		}
+		.nav-link:hover,
+		.header-toggler:hover {
+			color: $tron-cyan;
+			text-shadow: 0 0 8px rgba(0, 225, 255, 0.8);
+		}
+	}
+
+	.sidebar {
+		background: #01040a !important;
+		border-right: 1px solid $tron-line;
+	}
+	.sidebar-brand {
+		background: $tron-void !important;
+		border-bottom: 1px solid $tron-cyan;
+		box-shadow: $tron-glow;
+	}
+	.sidebar-nav .nav-link {
+		color: rgba(214, 247, 255, 0.75);
+		border-left: 2px solid transparent;
+
+		&:hover {
+			color: $tron-cyan;
+			background: rgba(0, 225, 255, 0.06);
+		}
+		&.active {
+			color: $tron-cyan;
+			background: rgba(0, 225, 255, 0.1);
+			border-left-color: $tron-cyan;
+			text-shadow: 0 0 8px rgba(0, 225, 255, 0.7);
+		}
+	}
+
+	.secondary-panel-simple,
+	.card,
+	.modal-content,
+	.dropdown-menu,
+	.popover2-popup {
+		border-color: $tron-line;
+	}
+	.secondary-panel-simple-header,
+	.modal-header {
+		border-bottom: 1px solid rgba(0, 225, 255, 0.35);
+	}
+	.modal-content {
+		box-shadow:
+			0 0 0 1px rgba(0, 225, 255, 0.25),
+			0 0 30px rgba(0, 225, 255, 0.15);
+	}
+
+	.nav-tabs .nav-link.active,
+	.nav-underline .nav-link.active {
+		color: $tron-cyan;
+		border-bottom-color: $tron-cyan;
+		text-shadow: 0 0 8px rgba(0, 225, 255, 0.6);
+	}
+
+	.btn-primary {
+		--cui-btn-bg: transparent;
+		--cui-btn-color: #{$tron-cyan};
+		--cui-btn-border-color: #{$tron-cyan};
+		--cui-btn-hover-bg: #{$tron-cyan};
+		--cui-btn-hover-color: #{$tron-void};
+		--cui-btn-hover-border-color: #{$tron-cyan};
+		--cui-btn-active-bg: #{$tron-cyan};
+		--cui-btn-active-color: #{$tron-void};
+		--cui-btn-active-border-color: #{$tron-cyan};
+		box-shadow: 0 0 6px rgba(0, 225, 255, 0.35);
+	}
+	.btn-warning {
+		--cui-btn-bg: transparent;
+		--cui-btn-color: #{$tron-orange};
+		--cui-btn-border-color: #{$tron-orange};
+		--cui-btn-hover-bg: #{$tron-orange};
+		--cui-btn-hover-color: #{$tron-void};
+	}
+	.btn-white,
+	.btn-light {
+		--cui-btn-bg: #0c1c26;
+		--cui-btn-color: #{$tron-ice};
+		--cui-btn-border-color: #{$tron-line};
+		--cui-btn-hover-bg: #12303e;
+		--cui-btn-hover-color: #{$tron-cyan};
+	}
+
+	.form-control:focus,
+	.form-select:focus,
+	input:focus,
+	textarea:focus {
+		border-color: $tron-cyan !important;
+		box-shadow:
+			0 0 0 1px $tron-cyan,
+			0 0 10px rgba(0, 225, 255, 0.4) !important;
+	}
+	.form-check-input:checked,
+	.form-switch .form-check-input:checked {
+		background-color: $tron-cyan;
+		border-color: $tron-cyan;
+	}
+
+	.bg-white,
+	.bg-light,
+	.bg-body {
+		background-color: $tron-panel !important;
+	}
+	.text-dark,
+	.text-black,
+	.text-body {
+		color: $tron-ice !important;
+	}
+
+	.table {
+		--cui-table-bg: transparent;
+		--cui-table-color: #{$tron-ice};
+		--cui-table-border-color: #{$tron-line};
+		--cui-table-hover-bg: rgba(0, 225, 255, 0.06);
+		--cui-table-hover-color: #{$tron-ice};
+		--cui-table-striped-bg: rgba(0, 225, 255, 0.03);
+		--cui-table-striped-color: #{$tron-ice};
+	}
+
+	* {
+		scrollbar-color: #{$tron-line} transparent;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: $tron-cyan;
+	}
+
+	::selection {
+		background: rgba(0, 225, 255, 0.35);
+		color: #ffffff;
+	}
+}
