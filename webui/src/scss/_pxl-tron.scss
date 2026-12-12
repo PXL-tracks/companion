@@ -61,10 +61,45 @@ $tron-glow:
 		background: #01040a !important;
 		border-right: 1px solid $tron-line;
 	}
-	.sidebar-brand {
+	.sidebar-header.brand {
 		background: $tron-void !important;
 		border-bottom: 1px solid $tron-cyan;
 		box-shadow: $tron-glow;
+	}
+	.sidebar-brand {
+		background: transparent !important;
+		box-shadow: none !important;
+		border-bottom: 0 !important;
+	}
+	.sidebar-brand-full,
+	.sidebar-brand-narrow {
+		position: relative;
+		color: $tron-ice;
+
+		&::after {
+			content: '';
+			position: absolute;
+			width: 34px;
+			height: 16px;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='16' viewBox='0 0 34 16'%3E%3Crect x='1' y='1' width='32' height='14' rx='3' fill='rgba(2,6,10,0.55)' stroke='%23ff9a1f' stroke-width='1.4'/%3E%3Ctext x='17' y='12' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='bold' font-size='10' fill='%23ff9a1f' letter-spacing='1'%3EPXL%3C/text%3E%3C/svg%3E")
+				no-repeat center / contain;
+			transform: rotate(-12deg);
+			pointer-events: none;
+		}
+	}
+	.sidebar-brand-full {
+		span {
+			color: $tron-cyan;
+			text-shadow: 0 0 8px rgba(0, 225, 255, 0.7);
+		}
+		&::after {
+			left: 12px;
+			top: 16px;
+		}
+	}
+	.sidebar-brand-narrow::after {
+		left: 16px;
+		top: 28px;
 	}
 	.sidebar-nav .nav-link {
 		color: rgba(214, 247, 255, 0.75);
